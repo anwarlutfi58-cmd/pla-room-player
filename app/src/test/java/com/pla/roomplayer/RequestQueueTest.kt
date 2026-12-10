@@ -21,7 +21,7 @@ class RequestQueueTest {
     fun limitOneBlocksSecondWaitingRequest() {
         val q = RequestQueue()
         enqueueResolved(q, "budi", "Lagu Satu", limit = 1, now = 1)
-        val second = q.enqueue("budi", "Lagu Dua", limit = 1, nowMs = 2)
+        val second = q.enqueue("budi", "Lagu Dua", perUserLimit = 1, nowMs = 2)
         assertTrue(second is EnqueueResult.RejectedFull)
         // The rejection is recorded in the log with its status:
         val rejected = (second as EnqueueResult.RejectedFull).request
@@ -36,11 +36,11 @@ class RequestQueueTest {
         val q2 = RequestQueue()
         enqueueResolved(q2, "budi", "A", limit = 2, now = 1)
         enqueueResolved(q2, "budi", "B", limit = 2, now = 2)
-        assertTrue(q2.enqueue("budi", "C", limit = 2, nowMs = 3) is EnqueueResult.RejectedFull)
+        assertTrue(q2.enqueue("budi", "C", perUserLimit = 2, nowMs = 3) is EnqueueResult.RejectedFull)
 
         val q5 = RequestQueue()
         for (i in 1..5) enqueueResolved(q5, "budi", "L$i", limit = 5, now = i.toLong())
-        assertTrue(q5.enqueue("budi", "L6", limit = 5, nowMs = 6) is EnqueueResult.RejectedFull)
+        assertTrue(q5.enqueue("budi", "L6", perUserLimit = 5, nowMs = 6) is EnqueueResult.RejectedFull)
         enqueueResolved(q5, "sari", "L6", limit = 5, now = 7)
     }
 
@@ -88,7 +88,7 @@ class RequestQueueTest {
     @Test
     fun unresolvedSearchBecomesNotFoundAndNeverPlays() {
         val q = RequestQueue()
-        val result = q.enqueue("budi", "Lagu Gaib", limit = 1, nowMs = 1)
+        val result = q.enqueue("budi", "Lagu Gaib", perUserLimit = 1, nowMs = 1)
         val req = (result as EnqueueResult.Accepted).request
         val resolved = q.resolve(req.id, null, "Tidak ditemukan")
         assertEquals(RequestStatus.NOT_FOUND, resolved?.status)
