@@ -11,8 +11,10 @@ android {
         applicationId = "com.pla.roomplayer"
         minSdk = 24
         targetSdk = 34
-        versionCode = 1
-        versionName = "1.0"
+        // Versi naik otomatis dari GitHub Actions (PLA_VERSION_CODE/NAME);
+        // fallback lama dipakai bila env tidak ada (build lokal).
+        versionCode = System.getenv("PLA_VERSION_CODE")?.toIntOrNull() ?: 1
+        versionName = System.getenv("PLA_VERSION_NAME")?.takeIf { it.isNotBlank() } ?: "1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
