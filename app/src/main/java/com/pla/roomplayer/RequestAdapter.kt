@@ -13,7 +13,7 @@ class RequestAdapter(
     private val onDelete: (RoomRequest) -> Unit
 ) : RecyclerView.Adapter<RequestAdapter.Holder>() {
 
-    class Holder(view: View) : RecyclerView.Holder(view) {
+    class Holder(view: View) : RecyclerView.ViewHolder(view) {
         val text: TextView = view.findViewById(R.id.requestText)
         val delete: Button = view.findViewById(R.id.btnDeleteRequest)
     }
