@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PLA Room Player</string>
+    <string name="accessibility_service_label">Pembaca Komentar TikTok PLA Room Player</string>
+    <string name="accessibility_service_description">Membaca komentar yang tampil di layar room TikTok Live untuk mencari request lagu dengan format !req atau play req. Hanya membaca teks, tidak pernah mengetuk atau membalas apa pun di TikTok.</string>
+    <string name="nav_queue">Antrean</string>
+    <string name="nav_settings">Pengaturan</string>
+    <string name="play">Putar</string>
+    <string name="pause">Jeda</string>
+    <string name="skip">Berikutnya (Lewati)</string>
+    <string name="clear_queue">Bersihkan Antrean</string>
+</resources>
